@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>ServletLabs</display-name>
+
+    <context-param>
+        <param-name>appName</param-name>
+        <param-value>Servlet Lab Portal</param-value>
+    </context-param>
+    <context-param>
+        <param-name>supportEmail</param-name>
+        <param-value>labs@example.com</param-value>
+    </context-param>
+
+    <servlet>
+        <servlet-name>ConfigServlet</servlet-name>
+        <servlet-class>com.tcet.servlets.ConfigServlet</servlet-class>
+        <init-param>
+            <param-name>college</param-name>
+            <param-value>TCET</param-value>
+        </init-param>
+        <init-param>
+            <param-name>department</param-name>
+            <param-value>Computer Engineering</param-value>
+        </init-param>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ConfigServlet</servlet-name>
+        <url-pattern>/config</url-pattern>
+    </servlet-mapping>
+
+</web-app>

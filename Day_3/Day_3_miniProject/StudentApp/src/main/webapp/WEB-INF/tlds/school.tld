@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee" version="3.1">
+    <tlib-version>1.0</tlib-version>
+    <short-name>sr</short-name>
+    <uri>http://school.example.com/tags</uri>
+    <tag>
+        <name>grade</name>
+        <tag-class>com.school.tags.GradeTag</tag-class>
+        <body-content>empty</body-content>
+        <attribute>
+            <name>marks</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+            <type>int</type>
+        </attribute>
+    </tag>
+</taglib>

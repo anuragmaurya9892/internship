@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Lab 3 - Forms</title></head>
+<body>
+    <h2>GET form</h2>
+    <form action="greet" method="get">
+        Name: <input type="text" name="name">
+        <input type="submit" value="Send via GET">
+    </form>
+
+    <h2>POST form</h2>
+    <form action="greet" method="post">
+        Name: <input type="text" name="name">
+        Course:
+        <select name="course">
+            <option>Advanced Java</option>
+            <option>DBMS</option>
+            <option>Operating Systems</option>
+        </select>
+        <input type="submit" value="Send via POST">
+    </form>
+</body>
+</html>

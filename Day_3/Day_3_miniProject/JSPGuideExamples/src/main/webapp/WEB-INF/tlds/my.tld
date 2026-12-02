@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<taglib xmlns="https://jakarta.ee/xml/ns/jakartaee" version="3.1">
+  <tlib-version>1.0</tlib-version>
+  <short-name>my</short-name>
+  <uri>http://example.com/tags/my</uri>
+  <tag>
+    <name>hello</name>
+    <tag-class>com.demo.tags.HelloTag</tag-class>
+    <body-content>empty</body-content>
+    <attribute>
+      <name>name</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>   <!-- allows ${...} as the value -->
+    </attribute>
+  </tag>
+  <tag>
+    <name>upper</name>
+    <tag-class>com.demo.tags.UpperTag</tag-class>
+    <body-content>scriptless</body-content>   <!-- body may contain text, EL and tags -->
+  </tag>
+  <tag>
+    <name>repeat</name>
+    <tag-class>com.demo.tags.RepeatTag</tag-class>
+    <body-content>scriptless</body-content>
+    <attribute>
+      <name>times</name>
+      <required>true</required>
+      <rtexprvalue>true</rtexprvalue>
+      <type>int</type>
+    </attribute>
+  </tag>
+</taglib>
