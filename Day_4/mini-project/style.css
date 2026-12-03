@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 24px 28px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #1d4ed8;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+#studentForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+input,
+button {
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+}
+
+input {
+    flex: 1 1 180px;
+    border: 1px solid #cbd5e1;
+}
+
+input:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+#message {
+    min-height: 1.4em;
+    margin: 12px 0;
+    font-weight: 600;
+    color: green;
+}
+
+.records-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 14px;
+}
+
+.records-header h3 {
+    margin: 0;
+}
+
+#studentList {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+#studentList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #eeeeee;
+    margin: 6px 0;
+    border-radius: 6px;
+}
+
+.delete {
+    background: #dc2626;
+    color: #ffffff;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.delete:hover {
+    background: #b91c1c;
+}

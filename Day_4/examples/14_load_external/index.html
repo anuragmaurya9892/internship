@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Load External Content</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        button { padding: 8px 15px; cursor: pointer; }
+        #content { margin-top: 16px; }
+        .note { color: #4b5563; font-size: 0.9rem; margin-top: 12px; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../../index.html">&larr; Back to All Examples</a>
+    <h2>Student Information</h2>
+    <button id="load">Load Details</button>
+    <div id="content" aria-live="polite"></div>
+    <p class="note">Note: Open this page via VS Code Live Server (or another local web server) so <code>.load("student.html")</code> works over HTTP.</p>
+
+    <script>
+        $(function() {
+            $("#load").click(function() {
+                $("#content").load("student.html", function(response, status) {
+                    if (status === "error") {
+                        $("#content").text("Unable to load student details.");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

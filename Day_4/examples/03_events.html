@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Events</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        input { padding: 8px; margin-top: 8px; width: 240px; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+    <h2 id="msg">Move your mouse here</h2>
+    <input type="text" id="name" placeholder="Enter your name" aria-label="Enter your name">
+    <p id="result"></p>
+
+    <script>
+        $(function() {
+            $("#msg").mouseenter(function() {
+                $(this).css("color", "red");
+            });
+
+            $("#msg").mouseleave(function() {
+                $(this).css("color", "black");
+            });
+
+            $("#name").keyup(function() {
+                $("#result").text($(this).val());
+            });
+        });
+    </script>
+</body>
+</html>

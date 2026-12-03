@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+        <h2>Student Management Dashboard</h2>
+
+        <form id="studentForm" novalidate>
+            <input type="text" id="name" placeholder="Student Name" aria-label="Student Name" autocomplete="name">
+            <input type="text" id="email" placeholder="Student Email" aria-label="Student Email" autocomplete="email">
+            <button type="submit" class="btn-primary">Add Student</button>
+        </form>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <div class="records-header">
+            <h3>Student Records</h3>
+            <button type="button" id="toggle" class="btn-secondary">Show / Hide Students</button>
+        </div>
+
+        <ul id="studentList"></ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

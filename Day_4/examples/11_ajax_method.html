@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Example - $.ajax()</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        button { padding: 8px 15px; cursor: pointer; }
+        #result { margin-top: 16px; font-weight: bold; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+    <h2>AJAX Data Loading ($.ajax)</h2>
+    <button id="load">Load User Name</button>
+    <div id="result" aria-live="polite"></div>
+
+    <script>
+        $(function() {
+            $("#load").click(function() {
+                $.ajax({
+                    url: "https://jsonplaceholder.typicode.com/users/1",
+                    method: "GET",
+                    dataType: "json",
+
+                    success: function(response) {
+                        $("#result").text(response.name);
+                    },
+
+                    error: function() {
+                        $("#result").text("Error loading data");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

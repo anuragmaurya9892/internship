@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Difference Between text(), html() and val()</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        button { padding: 8px 15px; margin: 4px 8px 12px 0; cursor: pointer; }
+        input { padding: 8px; width: 220px; display: block; margin-top: 8px; }
+        #demo { padding: 12px; background: #f3f4f6; border: 1px solid #d1d5db; border-radius: 6px; max-width: 360px; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+    <h2>Difference Between text(), html() and val()</h2>
+
+    <p id="demo">Initial content</p>
+    <label for="name">Name Input:</label>
+    <input type="text" id="name" placeholder="Input value appears here">
+
+    <div style="margin-top: 12px;">
+        <button id="setText">Use text("&lt;b&gt;Hello Students&lt;/b&gt;")</button>
+        <button id="setHtml">Use html("&lt;b&gt;Hello Students&lt;/b&gt;")</button>
+        <button id="setVal">Use val("Foram")</button>
+    </div>
+
+    <script>
+        $(function() {
+            $("#setText").click(function() {
+                $("#demo").text("<b>Hello Students</b>");
+            });
+
+            $("#setHtml").click(function() {
+                $("#demo").html("<b>Hello Students</b>");
+            });
+
+            $("#setVal").click(function() {
+                $("#name").val("Foram");
+            });
+        });
+    </script>
+</body>
+</html>

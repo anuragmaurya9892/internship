@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJAX Example - $.get()</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        button { padding: 8px 15px; cursor: pointer; }
+        #result { margin-top: 16px; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+    <h2>AJAX Data Loading ($.get)</h2>
+    <button id="load">Load Data</button>
+    <div id="result" aria-live="polite"></div>
+
+    <script>
+        $(function() {
+            $("#load").click(function() {
+                $.get(
+                    "https://jsonplaceholder.typicode.com/users/1",
+                    function(data) {
+                        // Use text() for values received from an API.
+                        $("#result").html(
+                            $("<h3>").text(data.name)
+                        );
+                        $("#result").append(
+                            $("<p>").text("Email: " + data.email)
+                        );
+                    }
+                ).fail(function() {
+                    $("#result").text("Unable to load data.");
+                });
+            });
+        });
+    </script>
+</body>
+</html>

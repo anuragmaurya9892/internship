@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .field { margin-bottom: 8px; }
+        label { display: inline-block; width: 70px; font-weight: bold; }
+        input { padding: 8px; margin: 4px 8px; width: 240px; }
+        button { padding: 8px 15px; margin-top: 8px; cursor: pointer; }
+        #error { color: red; }
+        #success { color: green; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+    <h2>Student Registration Form</h2>
+
+    <form id="registerForm" novalidate>
+        <div class="field">
+            <label for="name">Name:</label>
+            <input type="text" id="name" placeholder="Enter student name" autocomplete="name">
+        </div>
+
+        <div class="field">
+            <label for="email">Email:</label>
+            <input type="text" id="email" placeholder="student@example.com" autocomplete="email">
+        </div>
+
+        <div class="field">
+            <label for="mobile">Mobile:</label>
+            <input type="text" id="mobile" placeholder="10-digit mobile number" autocomplete="tel">
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="error" role="alert"></p>
+    <p id="success" role="status" aria-live="polite"></p>
+
+    <script>
+        $(function() {
+            $("#registerForm").submit(function(event) {
+                event.preventDefault();
+
+                let name = $("#name").val().trim();
+                let email = $("#email").val().trim();
+                let mobile = $("#mobile").val().trim();
+
+                $("#error").text("");
+                $("#success").text("");
+
+                let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                let mobilePattern = /^[0-9]{10}$/;
+
+                if (name === "") {
+                    $("#error").text("Please enter your name");
+                    $("#name").focus();
+                } else if (!emailPattern.test(email)) {
+                    $("#error").text("Enter a valid email");
+                    $("#email").focus();
+                } else if (!mobilePattern.test(mobile)) {
+                    $("#error").text("Enter a valid 10-digit mobile number");
+                    $("#mobile").focus();
+                } else {
+                    $("#success").text("Registration Successful!");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

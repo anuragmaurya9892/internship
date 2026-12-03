@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Effects - Hide, Show &amp; Toggle</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        button { padding: 8px 15px; margin-right: 8px; cursor: pointer; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+    <h2 id="heading">Welcome to jQuery Effects</h2>
+    <button id="hide">Hide</button>
+    <button id="show">Show</button>
+    <button id="toggle">Toggle</button>
+
+    <script>
+        $(function() {
+            $("#hide").click(function() {
+                $("#heading").hide(1000);
+            });
+            $("#show").click(function() {
+                $("#heading").show(1000);
+            });
+            $("#toggle").click(function() {
+                $("#heading").toggle(1000);
+            });
+        });
+    </script>
+</body>
+</html>

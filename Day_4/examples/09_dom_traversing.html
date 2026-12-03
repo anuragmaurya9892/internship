@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Traversing</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        button { padding: 8px 15px; margin-right: 8px; cursor: pointer; }
+        #student { padding: 12px; margin-bottom: 16px; max-width: 360px; }
+        .back-link { display: inline-block; margin-bottom: 16px; color: #1d4ed8; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a class="back-link" href="../index.html">&larr; Back to All Examples</a>
+    <div id="student">
+        <h2>Student List</h2>
+        <ul>
+            <li>Rahul</li>
+            <li id="second">Priya</li>
+            <li>Amit</li>
+        </ul>
+    </div>
+
+    <button id="parent">Find Parent</button>
+    <button id="siblings">Find Siblings</button>
+    <button id="children">Find Children</button>
+
+    <script>
+        $(function() {
+            $("#parent").click(function() {
+                $("#second").parent().css("border", "2px solid red");
+            });
+
+            $("#siblings").click(function() {
+                $("#second").siblings().css("color", "blue");
+            });
+
+            $("#children").click(function() {
+                $("#student").children("h2").css("color", "green");
+            });
+        });
+    </script>
+</body>
+</html>
