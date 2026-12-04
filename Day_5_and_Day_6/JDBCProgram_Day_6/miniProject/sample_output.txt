@@ -1,0 +1,250 @@
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Create New Account ---
+Account Holder Name       : Email Address             : Account Type (Savings/Current): Initial Deposit (>= 0.00) : [SUCCESS] Account created successfully!
+  Account ID   : 1
+  Holder       : Alice Johnson
+  Type         : Savings
+  Balance      : 10000.00
+  Created Date : 2026-12-04
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Batch Create Accounts ---
+How many accounts to create (1-20)? 
+Account #1 of 2:
+  Account Holder Name       :   Email Address             : Account Type (Savings/Current):   Initial Deposit (>= 0.00) : 
+Account #2 of 2:
+  Account Holder Name       :   Email Address             : Account Type (Savings/Current):   Initial Deposit (>= 0.00) : 
+[SUCCESS] Batch executed! Created 2 account(s):
+  ID=2 | Holder=Bob Smith | Email=bob.smith@bank.com | Type=Current | Balance=5000.00
+  ID=3 | Holder=Charlie Roy | Email=charlie.roy@bank.com | Type=Savings | Balance=2500.00
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Deposit Money ---
+Enter Account ID          : Enter Deposit Amount      : Description (optional)    : [SUCCESS] Deposited 2500.50 into Account #1. New Balance: 12500.50
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Withdraw Money ---
+Enter Account ID          : Enter Withdrawal Amount   : Description (optional)    : [SUCCESS] Withdrew 1000.00 from Account #1. New Balance: 11500.50
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Withdraw Money ---
+Enter Account ID          : Enter Withdrawal Amount   : Description (optional)    : [BUSINESS ERROR] Insufficient balance in Account #1. Available: 11500.50, Requested: 99999.00
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Fund Transfer ---
+From Account ID           : To Account ID             : Transfer Amount           : Description (optional)    : [SUCCESS] Transferred 3000.00 from Account #1 to Account #2 (Transaction Committed).
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Fund Transfer ---
+From Account ID           : To Account ID             : Transfer Amount           : Description (optional)    : [TRANSACTION ROLLED BACK] Account not found with ID: 999
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- View Account Details ---
+Enter Account ID          : +------------------+--------------------------------+
+| Account ID       | 1                              |
+| Account Holder   | Alice Johnson                  |
+| Email            | alice.johnson@bank.com         |
+| Account Type     | Savings                        |
+| Balance          | 8500.50                        |
+| Created Date     | 2026-12-04                     |
++------------------+--------------------------------+
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- All Accounts (via ResultSetMetaData) ---
++------------+----------------+------------------------+---------+--------------+--------------+
+| account_id | account_holder | email                  | balance | account_type | created_date |
++------------+----------------+------------------------+---------+--------------+--------------+
+| 1          | Alice Johnson  | alice.johnson@bank.com | 8500.50 | Savings      | 2026-12-04   |
+| 2          | Bob Smith      | bob.smith@bank.com     | 8000.00 | Current      | 2026-12-04   |
+| 3          | Charlie Roy    | charlie.roy@bank.com   | 2500.00 | Savings      | 2026-12-04   |
++------------+----------------+------------------------+---------+--------------+--------------+
+Total Accounts: 3
+Metadata Columns: account_id (INT), account_holder (VARCHAR), email (VARCHAR), balance (DECIMAL), account_type (VARCHAR), created_date (DATE)
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Mini Statement (Last 5 Transactions) ---
+Enter Account ID          : Account #1 | Holder: Alice Johnson | Current Balance: 8500.50
++--------+--------+--------------+---------------------+----------------------------------------+
+| Txn ID | Type   |       Amount | Timestamp           | Description                            |
++--------+--------+--------------+---------------------+----------------------------------------+
+| 6      | DEBIT  |      3000.00 | 2026-12-04 12:32:34 | Transfer to Account #2 - Rent Payment  |
+| 5      | DEBIT  |      1000.00 | 2026-12-04 12:32:34 | ATM Cash                               |
+| 4      | CREDIT |      2500.50 | 2026-12-04 12:32:33 | Salary Bonus                           |
+| 1      | CREDIT |     10000.00 | 2026-12-04 12:32:33 | Initial opening deposit                |
++--------+--------+--------------+---------------------+----------------------------------------+
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- Update Balance via Updatable ResultSet (Bonus) ---
+Enter Account ID          : Enter New Balance (>= 0)  : [SUCCESS] Account #3 balance updated via Updatable ResultSet: 2500.00 -> 3500.00
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+--- All Accounts (via ResultSetMetaData) ---
++------------+----------------+------------------------+---------+--------------+--------------+
+| account_id | account_holder | email                  | balance | account_type | created_date |
++------------+----------------+------------------------+---------+--------------+--------------+
+| 1          | Alice Johnson  | alice.johnson@bank.com | 8500.50 | Savings      | 2026-12-04   |
+| 2          | Bob Smith      | bob.smith@bank.com     | 8000.00 | Current      | 2026-12-04   |
+| 3          | Charlie Roy    | charlie.roy@bank.com   | 3500.00 | Savings      | 2026-12-04   |
++------------+----------------+------------------------+---------+--------------+--------------+
+Total Accounts: 3
+Metadata Columns: account_id (INT), account_holder (VARCHAR), email (VARCHAR), balance (DECIMAL), account_type (VARCHAR), created_date (DATE)
+
+===== Bank Account Management System =====
+1. Create New Account
+2. Deposit Money
+3. Withdraw Money
+4. Fund Transfer
+5. View Account Details
+6. View All Accounts
+7. Mini Statement
+8. Batch Create Accounts
+9. Update Balance via Updatable ResultSet (Bonus)
+10. Exit
+==========================================
+Enter your choice (1-10): 
+Thank you for using Bank Account Management System. Goodbye!

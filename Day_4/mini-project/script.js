@@ -13,7 +13,6 @@ $(function() {
             return;
         }
 
-        // Create elements safely using text()
         let item = $("<li>");
         $("<span>").text(name + " - " + email).appendTo(item);
 
