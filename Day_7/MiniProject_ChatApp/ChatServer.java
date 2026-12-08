@@ -7,54 +7,87 @@ import java.util.*;
 import java.util.concurrent.*;
 
 /**
- * Day 7 Mini Project: Live Multi-Client Terminal Chat Server
- * Supports live chatting with friends on other PCs (LAN, Hotspot, VPN, or TCP Tunnel).
+ * Day 7 Mini Project: Cloud-Ready Live Multi-Client Terminal Chat Server
+ * Deployable on Railway (TCP Proxy), Fly.io, Docker, any Cloud VM, or local LAN/Hotspot.
  *
- * Features:
- *   - Binds to 0.0.0.0 (all network interfaces) and auto-displays reachable LAN IPv4 addresses
- *   - Multi-client concurrent handling with unique usernames
- *   - Keeps last 20 messages in memory so newly joined friends see recent context
- *   - Public messages, private messages (/pm), actions (/me), nickname changes (/nick), /users, /quit
- *   - Built-in server admin console (/users, /kick <user>, /stop, or type any message to broadcast)
+ * Configuration (CLI args override environment variables):
+ *   PORT           (env) or first numeric arg / --port <port>       (default: 7000)
+ *   CHAT_PASSWORD  (env) or --password <secret>                     (optional room password)
  *
- * Usage:
- *   javac ChatServer.java
- *   java ChatServer          (default port 7000)
- *   java ChatServer 8080     (custom port)
+ * Examples:
+ *   java ChatServer
+ *   java ChatServer 7000
+ *   java ChatServer --port 7000 --password mysecret
+ *   PORT=7000 CHAT_PASSWORD=mysecret java ChatServer
  */
 public class ChatServer {
     public static final int DEFAULT_PORT = 7000;
     private static final int MAX_HISTORY = 20;
+    private static final int MAX_CLIENTS = 50;
+    private static final int MAX_AUTH_ATTEMPTS = 3;
+    private static final int AUTH_TIMEOUT_MS = 60_000;
+    private static final int MAX_MESSAGE_LEN = 1000;
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private static final ConcurrentMap<String, ClientHandler> clients = new ConcurrentHashMap<>();
     private static final Deque<String> history = new ConcurrentLinkedDeque<>();
     private static volatile boolean running = true;
+    private static volatile String roomPassword = "";
     private static ServerSocket serverSocket;
 
     public static void main(String[] args) {
-        int port = (args.length > 0) ? Integer.parseInt(args[0]) : DEFAULT_PORT;
+        int port = parseEnvPort(DEFAULT_PORT);
+        String envPass = System.getenv("CHAT_PASSWORD");
+        if (envPass != null && !envPass.trim().isEmpty()) {
+            roomPassword = envPass.trim();
+        }
+
+        // Parse CLI overrides: [port] [--port N] [--password SECRET]
+        for (int i = 0; i < args.length; i++) {
+            if ("--port".equalsIgnoreCase(args[i]) && i + 1 < args.length) {
+                port = Integer.parseInt(args[++i]);
+            } else if ("--password".equalsIgnoreCase(args[i]) && i + 1 < args.length) {
+                roomPassword = args[++i].trim();
+            } else if (args[i].matches("\\d+")) {
+                port = Integer.parseInt(args[i]);
+            }
+        }
+
         ExecutorService pool = Executors.newCachedThreadPool();
 
+        // Graceful shutdown for Docker / Railway / Fly.io / Ctrl+C
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            if (running) {
+                running = false;
+                broadcast("[Server] Server is shutting down. Goodbye!", null);
+                shutdownAll();
+            }
+        }, "Shutdown-Hook"));
+
         try {
-            serverSocket = new ServerSocket(port, 50, InetAddress.getByName("0.0.0.0"));
+            // Dual-stack wildcard bind (accepts both IPv4 and IPv6 - required for Railway/Fly.io TCP Proxy)
+            serverSocket = new ServerSocket(port);
             printStartupBanner(port);
 
-            // Start admin console thread so host can send announcements, list users, kick, or stop
-            Thread adminThread = new Thread(() -> runAdminConsole(), "Server-Admin-Console");
+            Thread adminThread = new Thread(ChatServer::runAdminConsole, "Server-Admin-Console");
             adminThread.setDaemon(true);
             adminThread.start();
 
             while (running) {
                 try {
                     Socket clientSocket = serverSocket.accept();
+                    if (clients.size() >= MAX_CLIENTS) {
+                        rejectBusy(clientSocket);
+                        continue;
+                    }
                     clientSocket.setTcpNoDelay(true);
+                    clientSocket.setKeepAlive(true);
                     System.out.println("[" + timestamp() + "] Incoming connection from "
                             + clientSocket.getRemoteSocketAddress());
                     pool.submit(new ClientHandler(clientSocket));
                 } catch (SocketException se) {
                     if (!running) {
-                        break; // Graceful shutdown
+                        break;
                     }
                     System.out.println("Socket error: " + se.getMessage());
                 }
@@ -63,32 +96,54 @@ public class ChatServer {
             System.out.println("Failed to start ChatServer on port " + port + ": " + e.getMessage());
             System.out.println("Tip: If the port is already in use, try another port: java ChatServer 7070");
         } finally {
+            running = false;
             shutdownAll();
             pool.shutdownNow();
         }
     }
 
+    private static int parseEnvPort(int fallback) {
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.trim().isEmpty()) {
+            try {
+                return Integer.parseInt(envPort.trim());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return fallback;
+    }
+
+    private static void rejectBusy(Socket s) {
+        try (Socket sock = s;
+             PrintWriter out = new PrintWriter(
+                     new OutputStreamWriter(sock.getOutputStream(), StandardCharsets.UTF_8), true)) {
+            out.println("[Server] Chat room is currently full. Please try again later.");
+        } catch (IOException ignored) {
+        }
+    }
+
     private static void printStartupBanner(int port) {
         List<String> lanIps = getReachableIPv4Addresses();
+        boolean passEnabled = !roomPassword.isEmpty();
+
         System.out.println("============================================================");
         System.out.println("           JAVA LIVE TERMINAL CHAT SERVER (TCP)             ");
         System.out.println("============================================================");
-        System.out.println(" Listening on : 0.0.0.0:" + port + " (all network interfaces)");
-        if (lanIps.isEmpty()) {
-            System.out.println(" LAN IP(s)    : (No active LAN IPv4 detected - check Wi-Fi)");
-        } else {
+        System.out.println(" Listening on : *:" + port + " (IPv4 + IPv6 dual-stack)");
+        System.out.println(" Room Auth    : " + (passEnabled ? "Password Protected (ENABLED)" : "Open (set CHAT_PASSWORD to lock)"));
+        if (!lanIps.isEmpty()) {
             for (String ip : lanIps) {
                 System.out.println(" LAN IP       : " + ip);
             }
             System.out.println("------------------------------------------------------------");
-            System.out.println(" Tell your friend (same Wi-Fi/Hotspot) to run:");
-            System.out.println("   java ChatClient " + lanIps.get(0) + " " + port);
+            System.out.println(" Local / LAN connect command:");
+            System.out.println("   java ChatClient " + lanIps.get(0) + ":" + port);
         }
         System.out.println("------------------------------------------------------------");
-        System.out.println(" On THIS PC, open a 2nd terminal and run:");
-        System.out.println("   java ChatClient localhost " + port);
+        System.out.println(" Cloud / Internet connect command:");
+        System.out.println("   java ChatClient <your-public-host>:<public-port>");
         System.out.println("------------------------------------------------------------");
-        System.out.println(" Admin console: type a message to broadcast, or:");
+        System.out.println(" Admin console (local): type to broadcast, or:");
         System.out.println("   /users | /kick <name> | /stop");
         System.out.println("============================================================");
     }
@@ -238,7 +293,38 @@ public class ChatServer {
                          new OutputStreamWriter(s.getOutputStream(), StandardCharsets.UTF_8), true)) {
 
                 this.out = writer;
+                // Protect against silent internet port-scanners during login
+                s.setSoTimeout(AUTH_TIMEOUT_MS);
+
                 send("[Server] Welcome to the Live Java Terminal Chat!");
+
+                // Optional room password check
+                if (!roomPassword.isEmpty()) {
+                    boolean authenticated = false;
+                    for (int attempt = 1; attempt <= MAX_AUTH_ATTEMPTS; attempt++) {
+                        send("[Server] Enter room password:");
+                        String supplied = in.readLine();
+                        if (supplied == null) {
+                            return;
+                        }
+                        supplied = supplied.replace("\uFEFF", "").trim();
+                        if (roomPassword.equals(supplied)) {
+                            authenticated = true;
+                            send("[Server] Access granted!");
+                            break;
+                        }
+                        int remaining = MAX_AUTH_ATTEMPTS - attempt;
+                        if (remaining > 0) {
+                            send("[Server] Incorrect password. Attempts left: " + remaining);
+                        } else {
+                            send("[Server] Too many failed password attempts. Disconnecting.");
+                        }
+                    }
+                    if (!authenticated) {
+                        System.out.println("[" + timestamp() + "] Rejected unauthorized client " + remoteAddress);
+                        return;
+                    }
+                }
 
                 // Register a unique username
                 while (running) {
@@ -260,9 +346,11 @@ public class ChatServer {
                     send("[Server] Username '" + requested + "' is already taken. Try another.");
                 }
 
+                // Remove login timeout once authenticated so idle users stay connected
+                s.setSoTimeout(0);
+
                 send("[Server] Joined as '" + username + "'. Type /help for commands.");
 
-                // Replay recent messages so newly joined friend sees context
                 if (!history.isEmpty()) {
                     send("[Server] --- Recent Chat History ---");
                     for (String oldMsg : history) {
@@ -275,12 +363,15 @@ public class ChatServer {
                 System.out.println(joinMsg + " (" + remoteAddress + ")");
                 broadcast(joinMsg, this);
 
-                // Main message loop
+                // Main live chat loop
                 String line;
                 while (running && (line = in.readLine()) != null) {
                     line = line.replace("\uFEFF", "").trim();
                     if (line.isEmpty()) {
                         continue;
+                    }
+                    if (line.length() > MAX_MESSAGE_LEN) {
+                        line = line.substring(0, MAX_MESSAGE_LEN) + "...";
                     }
 
                     String lower = line.toLowerCase(Locale.ROOT);
@@ -310,6 +401,8 @@ public class ChatServer {
                         broadcast(formatted, this);
                     }
                 }
+            } catch (SocketTimeoutException e) {
+                System.out.println("[" + timestamp() + "] Timed out unauthenticated connection " + remoteAddress);
             } catch (IOException e) {
                 if (running) {
                     System.out.println("[" + timestamp() + "] Connection lost for "
