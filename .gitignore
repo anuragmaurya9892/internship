@@ -1,5 +1,6 @@
-# Maven build output
+# Maven & Java build output
 target/
+*.class
 
 # IDE / OS files
 .idea/
@@ -14,3 +15,6 @@ desktop.ini
 
 # Archives
 *.zip
+
+# Local secrets
+mail.properties

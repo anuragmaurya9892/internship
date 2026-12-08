@@ -1,0 +1,15 @@
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <span>EduEnroll &mdash; Online Student Course Registration &amp; Management System</span>
+        <span>Built with Core Java (Streams &amp; Generics), JDBC + DAO Transactions, Jakarta Servlets, JSP/JSTL &amp; jQuery</span>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+        crossorigin="anonymous"></script>
+<script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
+</body>
+</html>

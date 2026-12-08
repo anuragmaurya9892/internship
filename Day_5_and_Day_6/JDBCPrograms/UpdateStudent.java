@@ -12,8 +12,8 @@ public class UpdateStudent {
         try (Connection con = DriverManager.getConnection(url, user, password);
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setInt(1, 23);
-            ps.setInt(2, 1);
+            ps.setInt(1, 25);
+            ps.setInt(2, 2);
 
             ps.executeUpdate();
             System.out.println("Record Updated Successfully!");
