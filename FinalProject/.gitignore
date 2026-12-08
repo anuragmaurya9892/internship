@@ -1,0 +1,19 @@
+# Local credentials (excluded from version control)
+config/db.properties
+config/mail.properties
+
+# Build outputs
+build/
+dist/
+*.war
+*.class
+
+# IDE / OS
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+*.iml
+.DS_Store
+Thumbs.db

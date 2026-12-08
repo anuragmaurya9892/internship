@@ -1,0 +1,79 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${empty pageTitle ? 'MSME Pulse' : pageTitle}"/> — MSME Pulse</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/app.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="${pageContext.request.contextPath}${sessionScope.role eq 'ADMIN' ? '/admin/businesses' : '/dashboard'}">
+            <span class="brand-mark" aria-hidden="true">MP</span>
+            <span>
+                MSME Pulse
+                <span class="brand-sub">Operations Intelligence</span>
+            </span>
+        </a>
+
+        <button type="button" id="nav-toggle-btn" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+            Menu
+        </button>
+
+        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+            <c:choose>
+                <c:when test="${sessionScope.role eq 'ADMIN'}">
+                    <a href="${pageContext.request.contextPath}/admin/businesses"
+                       <c:if test="${activeNav eq 'admin'}">aria-current="page"</c:if>>Registered Businesses</a>
+                    <a href="${pageContext.request.contextPath}/admin/messages"
+                       <c:if test="${activeNav eq 'admin-messages'}">aria-current="page"</c:if>>Messages</a>
+                </c:when>
+                <c:otherwise>
+                    <a href="${pageContext.request.contextPath}/dashboard"
+                       <c:if test="${activeNav eq 'dashboard'}">aria-current="page"</c:if>>Dashboard</a>
+                    <a href="${pageContext.request.contextPath}/products"
+                       <c:if test="${activeNav eq 'inventory'}">aria-current="page"</c:if>>Inventory</a>
+                    <a href="${pageContext.request.contextPath}/sales"
+                       <c:if test="${activeNav eq 'sales'}">aria-current="page"</c:if>>Sales</a>
+                    <a href="${pageContext.request.contextPath}/suppliers"
+                       <c:if test="${activeNav eq 'suppliers'}">aria-current="page"</c:if>>Suppliers</a>
+                    <a href="${pageContext.request.contextPath}/purchases"
+                       <c:if test="${activeNav eq 'purchases'}">aria-current="page"</c:if>>Purchases</a>
+                    <a href="${pageContext.request.contextPath}/expenses"
+                       <c:if test="${activeNav eq 'expenses'}">aria-current="page"</c:if>>Expenses</a>
+                    <a href="${pageContext.request.contextPath}/reports/sales"
+                       <c:if test="${activeNav eq 'reports'}">aria-current="page"</c:if>>Reports</a>
+                    <a href="${pageContext.request.contextPath}/insights"
+                       <c:if test="${activeNav eq 'insights'}">aria-current="page"</c:if>>Insights</a>
+                    <a href="${pageContext.request.contextPath}/messages"
+                       <c:if test="${activeNav eq 'messages'}">aria-current="page"</c:if>>Messages</a>
+                </c:otherwise>
+            </c:choose>
+        </nav>
+
+        <div class="header-user">
+            <div class="user-meta">
+                <span class="user-name"><c:out value="${sessionScope.displayName}"/></span>
+                <span class="user-biz"><c:out value="${sessionScope.businessName}"/> (<c:out value="${sessionScope.role}"/>)</span>
+            </div>
+            <form method="post" action="${pageContext.request.contextPath}/logout" class="inline-form">
+                <input type="hidden" name="_csrf" value="<c:out value='${sessionScope.csrfToken}'/>">
+                <button type="submit" class="btn btn-ghost btn-sm">Sign out</button>
+            </form>
+        </div>
+    </div>
+</header>
+<main class="app-main">
+    <c:if test="${not empty flashSuccess}">
+        <div class="alert alert-success" role="status"><c:out value="${flashSuccess}"/></div>
+    </c:if>
+    <c:if test="${not empty flashError}">
+        <div class="alert alert-danger" role="alert"><c:out value="${flashError}"/></div>
+    </c:if>
+    <c:if test="${not empty errorMessage}">
+        <div class="alert alert-danger" role="alert"><c:out value="${errorMessage}"/></div>
+    </c:if>

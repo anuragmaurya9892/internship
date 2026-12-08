@@ -1,0 +1,12 @@
+<nav class="subnav-tabs" aria-label="Reports">
+    <a href="${pageContext.request.contextPath}/reports/sales?from=${fromDate}&amp;to=${toDate}"
+       <c:if test="${activeReport eq 'sales'}">aria-current="page"</c:if>>Sales Report</a>
+    <a href="${pageContext.request.contextPath}/reports/inventory?from=${fromDate}&amp;to=${toDate}"
+       <c:if test="${activeReport eq 'inventory'}">aria-current="page"</c:if>>Inventory Report</a>
+    <a href="${pageContext.request.contextPath}/reports/expenses?from=${fromDate}&amp;to=${toDate}"
+       <c:if test="${activeReport eq 'expenses'}">aria-current="page"</c:if>>Expense Report</a>
+    <a href="${pageContext.request.contextPath}/reports/purchases?from=${fromDate}&amp;to=${toDate}"
+       <c:if test="${activeReport eq 'purchases'}">aria-current="page"</c:if>>Purchase Report</a>
+    <a href="${pageContext.request.contextPath}/reports/profit?from=${fromDate}&amp;to=${toDate}"
+       <c:if test="${activeReport eq 'profit'}">aria-current="page"</c:if>>Estimated Profit Report</a>
+</nav>

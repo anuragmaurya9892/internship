@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="MSMEPulse" default="war" basedir=".">
+    <property environment="env"/>
+    <property name="app.name" value="msmepulse"/>
+    <property name="src.dir" value="src"/>
+    <property name="test.dir" value="test"/>
+    <property name="web.dir" value="WebContent"/>
+    <property name="config.dir" value="config"/>
+    <property name="build.dir" value="build"/>
+    <property name="classes.dir" value="${build.dir}/classes"/>
+    <property name="test.classes.dir" value="${build.dir}/test-classes"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="tomcat.home" value="${env.CATALINA_HOME}"/>
+
+    <path id="compile.classpath">
+        <fileset dir="${web.dir}/WEB-INF/lib" includes="*.jar"/>
+        <fileset dir="${tomcat.home}/lib">
+            <include name="servlet-api.jar"/>
+            <include name="jsp-api.jar"/>
+            <include name="el-api.jar"/>
+        </fileset>
+    </path>
+
+    <path id="test.classpath">
+        <path refid="compile.classpath"/>
+        <pathelement location="${classes.dir}"/>
+        <pathelement location="${test.classes.dir}"/>
+    </path>
+
+    <target name="clean" description="Remove build and dist artifacts">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+    <target name="init">
+        <mkdir dir="${classes.dir}"/>
+        <mkdir dir="${test.classes.dir}"/>
+        <mkdir dir="${dist.dir}"/>
+    </target>
+
+    <target name="compile" depends="init" description="Compile Java 17 sources">
+        <javac srcdir="${src.dir}"
+               destdir="${classes.dir}"
+               release="17"
+               includeantruntime="false"
+               debug="true"
+               encoding="UTF-8">
+            <classpath refid="compile.classpath"/>
+        </javac>
+        <copy todir="${classes.dir}" failonerror="false">
+            <fileset dir="${config.dir}" includes="db.properties,mail.properties"/>
+        </copy>
+    </target>
+
+    <target name="compile-tests" depends="compile" description="Compile automated tests">
+        <javac srcdir="${test.dir}"
+               destdir="${test.classes.dir}"
+               release="17"
+               includeantruntime="false"
+               debug="true"
+               encoding="UTF-8">
+            <classpath refid="test.classpath"/>
+        </javac>
+    </target>
+
+    <target name="test" depends="compile-tests" description="Run MSME Pulse test suite">
+        <java classname="com.msmepulse.MsmePulseTestSuite" fork="true" failonerror="true">
+            <classpath refid="test.classpath"/>
+            <env key="MSME_SMTP_ENABLED" value="false"/>
+            <env key="MSME_IMAP_ENABLED" value="false"/>
+        </java>
+    </target>
+
+    <target name="war" depends="compile" description="Package WAR for Tomcat 10.1">
+        <war destfile="${dist.dir}/${app.name}.war" webxml="${web.dir}/WEB-INF/web.xml">
+            <fileset dir="${web.dir}">
+                <exclude name="WEB-INF/web.xml"/>
+            </fileset>
+            <classes dir="${classes.dir}"/>
+        </war>
+    </target>
+
+    <target name="deploy" depends="war" description="Deploy WAR to local Tomcat 10.1">
+        <copy file="${dist.dir}/${app.name}.war" todir="${tomcat.home}/webapps" overwrite="true"/>
+    </target>
+</project>

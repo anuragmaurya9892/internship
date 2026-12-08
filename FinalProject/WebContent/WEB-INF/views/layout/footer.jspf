@@ -1,0 +1,8 @@
+</main>
+<footer class="app-footer">
+    MSME Pulse v1.0 &bull; Small Business Operations Intelligence &bull; Operational estimates in INR (&#8377;), pre-tax &amp; undiscounted.
+</footer>
+<script src="${pageContext.request.contextPath}/assets/js/jquery-3.7.1.min.js"></script>
+<script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
+</body>
+</html>

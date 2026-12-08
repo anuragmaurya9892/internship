@@ -1,0 +1,23 @@
+# MSME Pulse SMTP Mail Configuration Template (Gmail STARTTLS default)
+# Copy this file to config/mail.properties and fill in your 16-character Gmail App Password.
+# Generate a Gmail App Password at: https://myaccount.google.com/apppasswords (requires 2-Step Verification).
+# Environment variables MSME_SMTP_ENABLED, MSME_SMTP_HOST, MSME_SMTP_PORT, MSME_SMTP_USERNAME,
+# MSME_SMTP_PASSWORD, MSME_SMTP_FROM, MSME_SMTP_FROM_NAME, MSME_SMTP_STARTTLS, MSME_SMTP_SSL
+# override these values if set.
+mail.enabled=false
+mail.host=smtp.gmail.com
+mail.port=587
+mail.username=anuragmaurya9892@gmail.com
+mail.password=YOUR_16_CHAR_APP_PASSWORD
+mail.from=anuragmaurya9892@gmail.com
+mail.fromName=MSME Pulse Admin (Anurag Maurya)
+mail.starttls=true
+mail.ssl=false
+mail.timeoutMs=10000
+
+# Inbound Gmail Reply Sync (IMAP over SSL - uses same username and App Password)
+# Env overrides: MSME_IMAP_ENABLED, MSME_IMAP_HOST, MSME_IMAP_PORT, MSME_IMAP_POLL_SECONDS
+mail.imap.enabled=true
+mail.imap.host=imap.gmail.com
+mail.imap.port=993
+mail.imap.pollSeconds=60
