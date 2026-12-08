@@ -1,0 +1,32 @@
+# Fly.io configuration for raw TCP ChatServer deployment
+# Change 'app' below to a globally unique name before running: fly launch --copy-config
+app = "java-live-terminal-chat"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "7000"
+
+# Expose raw TCP port 7000 publicly so friends connect via:
+#   java ChatClient <your-app-name>.fly.dev:7000
+[[services]]
+  protocol = "tcp"
+  internal_port = 7000
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[services.ports]]
+    port = 7000
+
+  [[services.tcp_checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

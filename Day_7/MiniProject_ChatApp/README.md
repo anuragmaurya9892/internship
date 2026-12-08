@@ -1,82 +1,105 @@
-# Live Multi-Client Terminal Chat App (Two-PC Guide)
+# Live Multi-Client Terminal Chat App (Internet & Cloud Deploy Guide)
 
-Chat live in the terminal with your friend on another PC using pure Java TCP sockets (`java.net.ServerSocket` + `java.net.Socket`).
+Chat live in the terminal with friends **anywhere over the Internet** using pure Java TCP sockets (`ServerSocket` + `Socket`).
 
-- **Host PC (You):** Runs `ChatServer.java` (and `ChatClient.java` in a second terminal to chat).
-- **Friend's PC:** Only needs **one file**: `ChatClient.java` (any Java 11+ JDK installed, zero extra libraries).
-
----
-
-## Option A: Same Wi-Fi or Mobile Hotspot (LAN — Fastest)
-
-### Step 1 — Allow Port `7000` on Windows Firewall (Host PC Only, One-Time)
-Open **PowerShell as Administrator** on the host PC and run:
-
-```powershell
-New-NetFirewallRule -DisplayName "Java Live Chat Server (TCP 7000)" -Direction Inbound -Protocol TCP -LocalPort 7000 -Action Allow
-```
-
-*(To remove the rule later: `Remove-NetFirewallRule -DisplayName "Java Live Chat Server (TCP 7000)"`)*
-
-### Step 2 — Start the Server (Host PC)
-```powershell
-cd Day_7\MiniProject_ChatApp
-javac ChatServer.java ChatClient.java
-java ChatServer
-```
-
-The server automatically detects your Wi-Fi / LAN IP and prints the exact command to send to your friend, for example:
-```text
-Listening on : 0.0.0.0:7000 (all network interfaces)
-LAN IP       : 192.168.137.63
-Tell your friend (same Wi-Fi/Hotspot) to run:
-  java ChatClient 192.168.137.63 7000
-```
-
-### Step 3 — Join the Chat on Your PC (Host PC, 2nd Terminal)
-```powershell
-cd Day_7\MiniProject_ChatApp
-java ChatClient localhost 7000
-```
-
-### Step 4 — Friend Joins from Their PC
-Send **`ChatClient.java`** to your friend (WhatsApp, email, GitHub, USB). On their PC, they run:
-
-```powershell
-javac ChatClient.java
-java ChatClient 192.168.137.63 7000
-```
-*(Or simply run `java ChatClient` and type the IP and port interactively when prompted.)*
+- **Server:** Runs 24/7 on **Railway**, **Fly.io**, **Docker**, or any **Cloud VM** (or locally on your PC).
+- **Friends:** Only need **one file**: `ChatClient.java` + Java 11+ (zero extra dependencies).
+- **Security:** Set `CHAT_PASSWORD` so only friends with the password can join.
 
 ---
 
-## Option B: Different Networks / Across Cities (Over the Internet)
+## 1. Deploy 24/7 on Railway (Easiest Cloud Option — No CLI Needed)
 
-Home routers block direct incoming connections from the public Internet. Use either of these free tools (no router settings needed):
-
-### Method 1 — Tailscale (Recommended, Private Mesh LAN)
-1. Both you and your friend install [Tailscale](https://tailscale.com/) (or share a machine in Tailscale).
-2. Start `java ChatServer` on your PC.
-3. Find your Tailscale IP (`100.x.x.x`) via `tailscale ip -4`.
-4. Your friend runs:
+1. Push this repo to GitHub.
+2. Go to **[railway.app](https://railway.app/)** → **New Project** → **Deploy from GitHub repo**.
+3. Open your new service → **Settings**:
+   - **Root Directory:** `Day_7/MiniProject_ChatApp` (Railway auto-detects `Dockerfile`).
+4. Go to **Variables** and add:
+   - `PORT` = `7000`
+   - `CHAT_PASSWORD` = `choose-a-strong-password` *(recommended!)*
+5. Go to **Settings → Networking → TCP Proxy**:
+   - Click **TCP Proxy** and enter container port **`7000`**.
+   - Railway gives you a public address like: `monorail.proxy.rlwy.net:41234`
+6. Share **`ChatClient.java`** + that address + your room password with your friends. They run:
    ```powershell
-   java ChatClient 100.x.x.x 7000
+   javac ChatClient.java
+   java ChatClient monorail.proxy.rlwy.net:41234
    ```
 
-### Method 2 — TCP Tunnel with `ngrok` (Friend Needs Nothing Extra!)
-1. On the host PC, start the server:
+---
+
+## 2. Deploy 24/7 on Fly.io (Using Included `fly.toml`)
+
+1. Install [flyctl](https://fly.io/docs/flyctl/install/) and log in (`fly auth login`).
+2. From `Day_7/MiniProject_ChatApp/`:
    ```powershell
-   java ChatServer 7000
+   cd Day_7\MiniProject_ChatApp
+   fly apps create your-unique-chat-name
    ```
-2. In another terminal on the host PC, open a TCP tunnel:
+   Update `app = "your-unique-chat-name"` in `fly.toml`.
+3. Set your room password secret and deploy:
    ```powershell
-   ngrok tcp 7000
+   fly secrets set CHAT_PASSWORD="your-secret-password"
+   fly deploy
    ```
-3. `ngrok` prints a forwarding address like `tcp://0.tcp.in.ngrok.io:14829`.
-4. Your friend simply runs:
+4. Allocate a dedicated IPv4 address if prompted (required for raw non-HTTP TCP ports on Fly.io):
    ```powershell
-   java ChatClient 0.tcp.in.ngrok.io 14829
+   fly ips allocate-v4
    ```
+5. Friends anywhere connect with:
+   ```powershell
+   javac ChatClient.java
+   java ChatClient your-unique-chat-name.fly.dev:7000
+   ```
+
+---
+
+## 3. Deploy on Any Cloud VM (AWS EC2 / Oracle Cloud Always Free / DigitalOcean)
+
+1. Create an Ubuntu VM and open **Inbound TCP port `7000`** in its Security Group / Firewall.
+2. SSH into the VM and run with Docker:
+   ```bash
+   docker build -t java-chat .
+   docker run -d --name java-chat --restart unless-stopped \
+     -p 7000:7000 -e CHAT_PASSWORD="your-secret-password" java-chat
+   ```
+   *(Or without Docker: install `openjdk-21-jdk`, `javac ChatServer.java`, and run `CHAT_PASSWORD=secret nohup java ChatServer 7000 > chat.log 2>&1 &`.)*
+3. Friends connect with:
+   ```powershell
+   javac ChatClient.java
+   java ChatClient <VM-PUBLIC-IP>:7000
+   ```
+
+---
+
+## 4. Instant Internet Hosting from Your Own PC (30 Seconds, No Cloud Account)
+
+1. Terminal 1 (start password-protected server on your PC):
+   ```powershell
+   cd Day_7\MiniProject_ChatApp
+   javac ChatServer.java ChatClient.java
+   java ChatServer --port 7000 --password mysecret
+   ```
+2. Terminal 2 (open a public TCP tunnel using built-in Windows `ssh` via Pinggy):
+   ```powershell
+   ssh -p 443 -R0:localhost:7000 tcp@free.pinggy.io
+   ```
+   *(Or use **[playit.gg](https://playit.gg/)** for a permanent free TCP address, or `ngrok tcp 7000`.)*
+3. Copy the printed `tcp://host:port` and send it to your friends:
+   ```powershell
+   java ChatClient tcp://your-tunnel-host:12345
+   ```
+   *(Or run `java ChatClient` and paste the address interactively!)*
+
+---
+
+## 5. Same Wi-Fi / Mobile Hotspot (LAN)
+
+1. Allow TCP port `7000` once (PowerShell as Administrator):
+   ```powershell
+   New-NetFirewallRule -DisplayName "Java Live Chat Server (TCP 7000)" -Direction Inbound -Protocol TCP -LocalPort 7000 -Action Allow
+   ```
+2. Run `java ChatServer` — it automatically prints your LAN IP and friend join command.
 
 ---
 
@@ -85,19 +108,19 @@ Home routers block direct incoming connections from the public Internet. Use eit
 ### Client Commands
 | Command | Action |
 |---|---|
-| `<message>` | Send a live message to everyone in the room |
+| `<message>` | Send a live message to everyone |
 | `/users` | List all online users |
 | `/pm <user> <message>` | Send a private direct message (alias: `/w`) |
-| `/me <action>` | Send an action line (e.g., `/me waves` → `* Anurag waves`) |
+| `/me <action>` | Send an action line (`* Anurag waves`) |
 | `/nick <newName>` | Change your username live |
 | `/clear` | Clear your terminal screen |
 | `/help` | Show available commands |
 | `/quit` | Disconnect cleanly (alias: `/exit`) |
 
-### Server Admin Console Commands (Host Terminal)
+### Server Admin Console Commands (When Run Interactively)
 | Command | Action |
 |---|---|
-| `<message>` | Broadcast a `[Host]` announcement to all connected users |
-| `/users` | List connected users and their IP addresses |
+| `<message>` | Broadcast a `[Host]` announcement |
+| `/users` | List connected users and remote IPs |
 | `/kick <username>` | Disconnect a user |
-| `/stop` | Shut down the server gracefully and notify everyone |
+| `/stop` | Shut down the server gracefully |
