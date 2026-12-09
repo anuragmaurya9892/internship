@@ -1,0 +1,76 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${pageTitle}" default="Course Registration Portal" /> — EduEnroll</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+</head>
+<body data-context-path="${pageContext.request.contextPath}">
+<header class="site-header">
+    <div class="nav-inner">
+        <a class="brand" href="${pageContext.request.contextPath}/index.jsp">
+            <span class="brand-mark" aria-hidden="true">E</span>
+            <span>EduEnroll College Portal</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+            <c:choose>
+                <c:when test="${not empty sessionScope.loggedUser}">
+                    <c:choose>
+                        <c:when test="${sessionScope.loggedUser.admin}">
+                            <a class="nav-link ${activeNav == 'admin' ? 'active' : ''}"
+                               href="${pageContext.request.contextPath}/admin/dashboard">Admin Dashboard</a>
+                            <a class="nav-link ${activeNav == 'courses' ? 'active' : ''}"
+                               href="${pageContext.request.contextPath}/courses">Course Catalog</a>
+                        </c:when>
+                        <c:otherwise>
+                            <a class="nav-link ${activeNav == 'courses' ? 'active' : ''}"
+                               href="${pageContext.request.contextPath}/courses">Available Courses</a>
+                            <a class="nav-link ${activeNav == 'mycourses' ? 'active' : ''}"
+                               href="${pageContext.request.contextPath}/mycourses">My Courses</a>
+                        </c:otherwise>
+                    </c:choose>
+
+                    <span class="nav-user">
+                        <span><c:out value="${sessionScope.loggedUser.name}" /></span>
+                        <span class="role-pill ${sessionScope.loggedUser.admin ? 'admin' : ''}">
+                            <c:out value="${sessionScope.loggedUser.role}" />
+                        </span>
+                        <a class="btn btn-ghost-light btn-sm"
+                           href="${pageContext.request.contextPath}/logout">Sign Out</a>
+                    </span>
+                </c:when>
+                <c:otherwise>
+                    <a class="nav-link ${activeNav == 'home' ? 'active' : ''}"
+                       href="${pageContext.request.contextPath}/index.jsp">Home</a>
+                    <a class="nav-link ${activeNav == 'login' ? 'active' : ''}"
+                       href="${pageContext.request.contextPath}/login">Sign In</a>
+                    <a class="btn btn-accent btn-sm"
+                       href="${pageContext.request.contextPath}/register">Student Sign Up</a>
+                </c:otherwise>
+            </c:choose>
+        </nav>
+    </div>
+</header>
+
+<main class="main-content">
+    <c:if test="${not empty sessionScope.flashSuccess}">
+        <div class="alert alert-success" role="status" data-autodismiss="true">
+            <span><c:out value="${sessionScope.flashSuccess}" /></span>
+            <button type="button" class="alert-close" aria-label="Dismiss message">&times;</button>
+        </div>
+        <c:remove var="flashSuccess" scope="session" />
+    </c:if>
+
+    <c:if test="${not empty sessionScope.flashError}">
+        <div class="alert alert-danger" role="alert">
+            <span><c:out value="${sessionScope.flashError}" /></span>
+            <button type="button" class="alert-close" aria-label="Dismiss message">&times;</button>
+        </div>
+        <c:remove var="flashError" scope="session" />
+    </c:if>

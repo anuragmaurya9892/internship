@@ -1,0 +1,11 @@
+# Copy to mail.properties (or set MAIL_* environment variables)
+mail.smtp.host=smtp.gmail.com
+mail.smtp.port=587
+mail.smtp.username=yourname@gmail.com
+mail.smtp.password=your-16-char-app-password
+mail.from=yourname@gmail.com
+mail.from.name=EduEnroll College Portal
+mail.smtp.starttls=true
+mail.smtp.ssl=false
+app.base.url=
+mail.dev.fallback=true

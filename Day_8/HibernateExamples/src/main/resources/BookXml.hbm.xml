@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping package="com.day8.examples.xmlmapping">
+    <!-- Section 3: XML Mapping (.hbm.xml - older style) -->
+    <class name="BookXml" table="books_xml">
+        <id name="id" column="book_id">
+            <generator class="identity"/>
+        </id>
+        <property name="title" column="book_title" not-null="true" length="150"/>
+        <property name="author" column="author_name" not-null="true" length="100"/>
+        <property name="price" column="price"/>
+    </class>
+</hibernate-mapping>

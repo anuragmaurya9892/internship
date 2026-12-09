@@ -102,7 +102,7 @@ Copy-Item -Force target\CourseRegistration.war C:\apache-tomcat-10.1.60\webapps\
 C:\apache-tomcat-10.1.60\bin\startup.bat
 ```
 
-Open **<http://localhost:8080/CourseRegistration/>** in your browser.
+http://localhost:8080/CourseRegistration/
 
 ---
 

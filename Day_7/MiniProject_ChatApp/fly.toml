@@ -1,6 +1,6 @@
 # Fly.io configuration for raw TCP ChatServer deployment
 # Change 'app' below to a globally unique name before running: fly launch --copy-config
-app = "java-live-terminal-chat"
+app = "Anurag's java live terminal chat"
 primary_region = "bom"
 
 [build]
